@@ -12,6 +12,13 @@ Screen {
 	property int editInterval: 2
 	property bool confirmRestart: false
 
+	// layout: fixed columns, everything left aligned
+	property int leftMargin: isNxt ? 60 : 45
+	property int labelWidth: isNxt ? 330 : 260
+	property int rowHeight: isNxt ? 58 : 46
+	property int smallButton: isNxt ? 60 : 50
+	property int valueWidth: isNxt ? 190 : 150
+
 	onShown: {
 		editEnabled = app.rebootEnabled
 		editHour = app.rebootHour
@@ -35,12 +42,12 @@ Screen {
 		anchors {
 			top: parent.top
 			topMargin: isNxt ? 30 : 20
-			horizontalCenter: parent.horizontalCenter
+			left: parent.left
+			leftMargin: autoRebootScreen.leftMargin
 		}
-		spacing: isNxt ? 22 : 16
+		spacing: isNxt ? 14 : 10
 
 		Text {
-			anchors.horizontalCenter: parent.horizontalCenter
 			font.family: qfont.bold.name
 			font.pixelSize: qfont.titleText
 			color: colors.foreground
@@ -48,84 +55,95 @@ Screen {
 		}
 
 		Text {
-			anchors.horizontalCenter: parent.horizontalCenter
 			font.family: qfont.regular.name
 			font.pixelSize: qfont.bodyText
 			color: colors.foreground
 			text: app.lastStart
 		}
 
+		Item { width: 1; height: isNxt ? 16 : 10 }
+
 		// Aan / uit
-		Row {
-			anchors.horizontalCenter: parent.horizontalCenter
-			spacing: 20
+		Item {
+			width: labelWidth + 2 * smallButton + valueWidth + 20
+			height: rowHeight
 			Text {
-				width: isNxt ? 220 : 170
-				anchors.verticalCenter: parent.verticalCenter
+				anchors { left: parent.left; verticalCenter: parent.verticalCenter }
 				font.family: qfont.regular.name
 				font.pixelSize: qfont.titleText
 				color: colors.foreground
 				text: "Automatisch herstarten"
 			}
 			StandardButton {
-				width: isNxt ? 200 : 160
+				x: labelWidth
+				anchors.verticalCenter: parent.verticalCenter
+				width: 2 * smallButton + valueWidth + 20
 				text: editEnabled ? "Aan" : "Uit"
 				onClicked: editEnabled = !editEnabled
 			}
 		}
 
 		// Tijd
-		Row {
-			anchors.horizontalCenter: parent.horizontalCenter
-			spacing: 10
+		Item {
+			width: labelWidth + 2 * smallButton + valueWidth + 20
+			height: rowHeight
 			Text {
-				width: isNxt ? 230 : 180
-				anchors.verticalCenter: parent.verticalCenter
+				anchors { left: parent.left; verticalCenter: parent.verticalCenter }
 				font.family: qfont.regular.name
 				font.pixelSize: qfont.titleText
 				color: colors.foreground
 				text: "Tijd"
 			}
-			StandardButton { width: 60; text: "-"; onClicked: { editMinute -= 15; if (editMinute < 0) { editMinute = 45; editHour = (editHour + 23) % 24 } } }
-			Text {
-				width: isNxt ? 100 : 80
+			Row {
+				x: labelWidth
 				anchors.verticalCenter: parent.verticalCenter
-				horizontalAlignment: Text.AlignHCenter
-				font.family: qfont.bold.name
-				font.pixelSize: qfont.titleText
-				color: colors.foreground
-				text: pad2(editHour) + ":" + pad2(editMinute)
+				spacing: 10
+				StandardButton { width: smallButton; text: "-"; onClicked: { editMinute -= 15; if (editMinute < 0) { editMinute = 45; editHour = (editHour + 23) % 24 } } }
+				Text {
+					width: valueWidth
+					anchors.verticalCenter: parent.verticalCenter
+					horizontalAlignment: Text.AlignHCenter
+					font.family: qfont.bold.name
+					font.pixelSize: qfont.titleText
+					color: colors.foreground
+					text: pad2(editHour) + ":" + pad2(editMinute)
+				}
+				StandardButton { width: smallButton; text: "+"; onClicked: { editMinute += 15; if (editMinute > 45) { editMinute = 0; editHour = (editHour + 1) % 24 } } }
 			}
-			StandardButton { width: 60; text: "+"; onClicked: { editMinute += 15; if (editMinute > 45) { editMinute = 0; editHour = (editHour + 1) % 24 } } }
 		}
 
 		// Frequentie
-		Row {
-			anchors.horizontalCenter: parent.horizontalCenter
-			spacing: 10
+		Item {
+			width: labelWidth + 2 * smallButton + valueWidth + 20
+			height: rowHeight
 			Text {
-				width: isNxt ? 230 : 180
-				anchors.verticalCenter: parent.verticalCenter
+				anchors { left: parent.left; verticalCenter: parent.verticalCenter }
 				font.family: qfont.regular.name
 				font.pixelSize: qfont.titleText
 				color: colors.foreground
 				text: "Frequentie"
 			}
-			StandardButton { width: 60; text: "-"; onClicked: if (editInterval > 1) editInterval-- }
-			Text {
-				width: isNxt ? 160 : 130
+			Row {
+				x: labelWidth
 				anchors.verticalCenter: parent.verticalCenter
-				horizontalAlignment: Text.AlignHCenter
-				font.family: qfont.bold.name
-				font.pixelSize: qfont.titleText
-				color: colors.foreground
-				text: intervalText(editInterval)
+				spacing: 10
+				StandardButton { width: smallButton; text: "-"; onClicked: if (editInterval > 1) editInterval-- }
+				Text {
+					width: valueWidth
+					anchors.verticalCenter: parent.verticalCenter
+					horizontalAlignment: Text.AlignHCenter
+					font.family: qfont.bold.name
+					font.pixelSize: qfont.titleText
+					color: colors.foreground
+					text: intervalText(editInterval)
+				}
+				StandardButton { width: smallButton; text: "+"; onClicked: if (editInterval < 14) editInterval++ }
 			}
-			StandardButton { width: 60; text: "+"; onClicked: if (editInterval < 14) editInterval++ }
 		}
 
+		Item { width: 1; height: isNxt ? 16 : 10 }
+
 		Row {
-			anchors.horizontalCenter: parent.horizontalCenter
 			spacing: 20
 			StandardButton {
 				width: isNxt ? 200 : 160
