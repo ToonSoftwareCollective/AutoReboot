@@ -4,7 +4,11 @@ import qb.components 1.0
 
 Tile {
 	id: autoRebootTile
-        property bool dimState: screenStateController.dimmedColors
+	property bool dimState: screenStateController.dimmedColors
+
+	onClicked: {
+		stage.openFullscreen(app.screenUrl)
+	}
 
 
 	Text {
