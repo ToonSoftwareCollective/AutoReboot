@@ -1,3 +1,6 @@
+1.1.1
+- settings screen: labels and buttons left aligned in fixed columns
+
 1.1.0
 - restart time and frequency can be set on the Toon: tap the tile to open the settings screen
   (on/off, time in steps of 15 minutes, every 1 to 14 days, saved in /mnt/data/tsc/autoReboot.userSettings.json)
