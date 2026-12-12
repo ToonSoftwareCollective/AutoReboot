@@ -1,3 +1,14 @@
+1.2.0
+- restart time and frequency can be set on the Toon: tap the tile to open the settings screen
+  (on/off, time in steps of 15 minutes, every 1 to 14 days, saved in /mnt/data/tsc/autoReboot.userSettings.json);
+  without a settings file the old behaviour stays: every 2 days at 03:30
+- "Nu herstarten" button on the settings screen (tap twice to confirm)
+- tile shows the date and time of the next restart, or "Uit" when switched off (it showed 03:00 while the restart happened at 03:30)
+- schedule uses local time, so it no longer shifts an hour around daylight saving changes
+- once-a-minute check instead of one long timer: handles the clock being set after boot
+- restart is retried when hcb_config was not discovered yet, and again after 15 minutes if the Toon stayed up
+  (not after a manual restart while automatic restart is switched off)
+
 1.0.6
 - code optimization
 
